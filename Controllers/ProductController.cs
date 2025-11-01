@@ -35,7 +35,12 @@ namespace Depitest.Controllers
             Product product = _productRepository.GetById(id);
             return Ok(product); // إرجاع المنتج المطلوب
         }
-
+        [HttpGet("CategoryId/{id:int}")]
+        public ActionResult GetByCategory(int id)
+        {
+            List<Product> product = _productRepository.GetByCategory(id);
+            return Ok(product); // إرجاع المنتج المطلوب
+        }
         // جلب منتج معين باستخدام الاسم (حروف فقط)
         [HttpGet("{name:alpha}")]
         public ActionResult GetByName(string name) {

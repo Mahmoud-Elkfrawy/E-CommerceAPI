@@ -17,7 +17,11 @@ namespace Depitest.Repository
             List<Product> products = context.Products?.ToList();
             return products;
         }
-
+        public List<Product> GetByCategory(int id)
+        {
+            List<Product> products = context.Products?.Select(x => x).Where(x => x.CategoryId == id).ToList();
+            return products;
+        }
         public Product GetById(int id)
         {
             Product product = context.Products.Find(id);
