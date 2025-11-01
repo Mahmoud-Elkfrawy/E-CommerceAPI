@@ -1,5 +1,6 @@
 ﻿using Depitest.IRepository;
 using Depitest.Model;
+using DevOne.Security.Cryptography.BCrypt;
 using Microsoft.AspNetCore.Identity;
 
 namespace Depitest.Repository
@@ -36,11 +37,10 @@ namespace Depitest.Repository
             User newUser = new User();
             newUser.UserName = user.UserName;
             newUser.IsAdmin = user.IsAdmin;
+            string hashPassword = BCryptHelper.HashPassword(user.Password, BCryptHelper.GenerateSalt());
+            newUser.Password = hashPassword;
 
-
-
-
-            context.Users.Add(user);
+            context.Users.Add(newUser);
             context.SaveChanges();
         }
 

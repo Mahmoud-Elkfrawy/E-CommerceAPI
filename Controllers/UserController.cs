@@ -1,80 +1,94 @@
 ﻿using Depitest.IRepository;
 using Depitest.Model;
 using Depitest.Repository;
+using DevOne.Security.Cryptography.BCrypt;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Depitest.Controllers
 {
-    // تعريف مسار الـ API الأساسي: api/User
     [Route("api/[controller]")]
     [ApiController]
     public class UserController : ControllerBase
     {
-        // تعريف واجهة (Interface) خاصة بمستودع المستخدمين (Repository)
         IUserRepository _userRepository;
 
-        // حقن الواجهة (Dependency Injection) في الكونستركتور
         public UserController(IUserRepository categoryRepository)
         {
             _userRepository = categoryRepository;
         }
 
-        // جلب كل المستخدمين
         [HttpGet]
         public ActionResult GetAll()
         {
             List<User> User = _userRepository.Get();
-            return Ok(User); // إرجاع قائمة المستخدمين مع كود 200 (OK)
+            return Ok(User);
         }
 
-        // جلب مستخدم معين باستخدام الـ id (رقم)
         [HttpGet("{id:int}")]
         public ActionResult GetById(int id)
         {
             User user = _userRepository.GetById(id);
-            return Ok(user); // إرجاع المستخدم المطلوب
+            return Ok(user);
         }
 
-        // جلب مستخدم معين باستخدام الاسم (حروف فقط)
-        [HttpGet("{name:alpha}")]
+        [HttpGet("{UserName:alpha}")]
         public ActionResult GetByName(string UserName)
         {
             User user = _userRepository.GetByName(UserName);
-            return Ok(user); // إرجاع المستخدم المطلوب بالاسم
+            return Ok(user);
         }
 
-        // إضافة مستخدم جديد
         [HttpPost]
-        public ActionResult Add(User User)
+        public ActionResult Add(User _user)
         {
-            _userRepository.Add(User);
-            // إرجاع كود 201 (Created) مع رابط المستخدم الجديد
-            return Created($"/api/User/{User.Id}", User);
+            _userRepository.Add(_user);
+            return Created($"/api/User/{_user.Id}", _user);
         }
 
-        // حذف مستخدم بناءً على الـ id
         [HttpDelete]
         public ActionResult Delete(int id)
         {
             _userRepository.Delete(id);
-            return NoContent(); // إرجاع كود 204 بدون محتوى
+            return NoContent();
         }
 
-        // تحديث بيانات مستخدم موجود
         [HttpPut]
         public ActionResult Update(User user)
         {
             _userRepository.Update(user);
-            return NoContent(); // إرجاع كود 204 بعد التحديث
+            return NoContent();
         }
 
-        // التحقق من وجود اسم مستخدم محدد
-        [HttpGet("Check/{UserName:alpha}")]
-        public ActionResult CheckUserName(string UserName)
+        [HttpPost("Check")]
+        public ActionResult CheckUser([FromBody] User loginUser)
         {
-            User user = _userRepository.GetByName(UserName);
-            return Ok(user); // إرجاع بيانات المستخدم إذا وُجد
+            Console.WriteLine($"Checking user: {loginUser.UserName}");
+            User user = _userRepository.GetByName(loginUser.UserName);
+
+            if (user == null)
+            {
+                Console.WriteLine("❌ User not found in database");
+                return NotFound();
+            }
+
+            Console.WriteLine($"✅ Found user: {user.UserName}");
+            Console.WriteLine($"Entered password: {loginUser.Password}");
+            Console.WriteLine($"Stored hash: {user.Password}");
+
+            bool isValid = BCryptHelper.CheckPassword(loginUser.Password, user.Password);
+            Console.WriteLine($"Password valid? {isValid}");
+
+            if (isValid)
+            {
+                return Ok(user);
+            }
+            else
+            {
+                return NotFound();
+            }
         }
+
+
     }
 }
