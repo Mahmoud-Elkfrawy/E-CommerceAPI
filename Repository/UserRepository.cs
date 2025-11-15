@@ -36,7 +36,6 @@ namespace Depitest.Repository
         {
             User newUser = new User();
             newUser.UserName = user.UserName;
-            newUser.IsAdmin = user.IsAdmin;
             string hashPassword = BCryptHelper.HashPassword(user.Password, BCryptHelper.GenerateSalt());
             newUser.Password = hashPassword;
 

@@ -2,6 +2,7 @@
 using Depitest.Model;
 using Depitest.Repository;
 using DevOne.Security.Cryptography.BCrypt;
+using E_CommerceAPI.DTO;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -88,6 +89,23 @@ namespace Depitest.Controllers
                 return NotFound();
             }
         }
+        [HttpPost("register")]
+        public IActionResult Register([FromBody] RegisterDto dto)
+        {
+            // Convert Base64 back to bytes
+            var bytes = Convert.FromBase64String(dto.PhotoBase64);
+
+            string filePath = Path.Combine("Uploads", Guid.NewGuid() + ".jpg");
+            System.IO.File.WriteAllBytes(filePath, bytes);
+
+            return Ok(new
+            {
+                Message = "User registered",
+                SavedFile = filePath
+            });
+        }
+
+
 
 
     }
