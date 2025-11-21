@@ -1,5 +1,5 @@
 
-using Depitest.IRepository;
+using Depitest.Interfaces;
 using Depitest.Model;
 using Depitest.Repository;
 using Microsoft.EntityFrameworkCore;
@@ -16,9 +16,9 @@ namespace Depitest
 
            
             builder.Services.AddControllers();
-            builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
-            builder.Services.AddScoped<IProductRepository, ProductRepository>();
-            builder.Services.AddScoped<IUserRepository, UserRepository>();
+            builder.Services.AddScoped<IRepository<Categoray>, CategoryRepository>();
+            builder.Services.AddScoped<IRepository<Product>, ProductRepository>();
+            builder.Services.AddScoped<IRepository<User>, UserRepository>();
 
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddDbContext<AppDBContext>(Options =>

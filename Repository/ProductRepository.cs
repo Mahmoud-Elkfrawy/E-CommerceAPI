@@ -1,9 +1,9 @@
-﻿using Depitest.IRepository;
+﻿using Depitest.Interfaces;
 using Depitest.Model;
 
 namespace Depitest.Repository
 {
-    public class ProductRepository : IProductRepository
+    public class ProductRepository : IRepository<Product>
     {
 
         AppDBContext context;

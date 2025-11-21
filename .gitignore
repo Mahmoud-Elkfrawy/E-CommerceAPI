@@ -76,6 +76,7 @@ StyleCopReport.xml
 *.ilk
 *.meta
 *.obj
+.obj
 *.iobj
 *.pch
 *.pdb
@@ -287,6 +288,7 @@ node_modules/
 
 # Visual Studio 6 build log
 *.plg
+*.TestMLModel.mlnet
 
 # Visual Studio 6 workspace options file
 *.opt
@@ -358,6 +360,15 @@ MigrationBackup/
 
 # Ionide (cross platform F# VS Code tools) working folder
 .ionide/
-
+.TestMLModel.mlnet
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+
+# Ignore TestMLModel files
+TestMLModel.consumption.cs
+TestMLModel.mbconfig
+TestMLModel.mlnet
+TestMLModel.training.cs
+
+obj

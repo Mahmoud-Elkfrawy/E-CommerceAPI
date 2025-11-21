@@ -1,4 +1,4 @@
-﻿using Depitest.IRepository;
+﻿using Depitest.Interfaces;
 using Depitest.Model;
 using Depitest.Repository;
 using Microsoft.AspNetCore.Http;
@@ -12,10 +12,10 @@ namespace Depitest.Controllers
     public class ProductController : ControllerBase
     {
         // تعريف واجهة (Interface) خاصة بمستودع المنتجات (Repository)
-        IProductRepository _productRepository;
+        IRepository<Product> _productRepository;
 
         // حقن الواجهة (Dependency Injection) في الكونستركتور
-        public ProductController(IProductRepository productRepository)
+        public ProductController(IRepository<Product> productRepository)
         {
             _productRepository = productRepository;
         }
@@ -35,12 +35,12 @@ namespace Depitest.Controllers
             Product product = _productRepository.GetById(id);
             return Ok(product); // إرجاع المنتج المطلوب
         }
-        [HttpGet("CategoryId/{id:int}")]
-        public ActionResult GetByCategory(int id)
-        {
-            List<Product> product = _productRepository.GetByCategory(id);
-            return Ok(product); // إرجاع المنتج المطلوب
-        }
+        //[HttpGet("CategoryId/{id:int}")]
+        //public ActionResult GetByCategory(int id)
+        //{
+        //    List<Product> product = _productRepository.GetByCategory(id);
+        //    return Ok(product); // إرجاع المنتج المطلوب
+        //}
         // جلب منتج معين باستخدام الاسم (حروف فقط)
         [HttpGet("{name:alpha}")]
         public ActionResult GetByName(string name) {

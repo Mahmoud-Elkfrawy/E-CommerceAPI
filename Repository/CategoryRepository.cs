@@ -1,10 +1,10 @@
-﻿using Depitest.IRepository;
+﻿using Depitest.Interfaces;
 using Depitest.Model;
 using Microsoft.EntityFrameworkCore;
 
 namespace Depitest.Repository
 {
-    public class CategoryRepository : ICategoryRepository
+    public class CategoryRepository : IRepository<Categoray>
     {
         AppDBContext context;
         public CategoryRepository(AppDBContext _context)
@@ -51,5 +51,7 @@ namespace Depitest.Repository
             context.SaveChanges();
 
         }
+
+        
     }
 }

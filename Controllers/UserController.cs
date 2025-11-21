@@ -1,4 +1,4 @@
-﻿using Depitest.IRepository;
+﻿using Depitest.Interfaces;
 using Depitest.Model;
 using Depitest.Repository;
 using DevOne.Security.Cryptography.BCrypt;
@@ -12,9 +12,9 @@ namespace Depitest.Controllers
     [ApiController]
     public class UserController : ControllerBase
     {
-        IUserRepository _userRepository;
+        IRepository<User> _userRepository;
 
-        public UserController(IUserRepository categoryRepository)
+        public UserController(IRepository<User> categoryRepository)
         {
             _userRepository = categoryRepository;
         }

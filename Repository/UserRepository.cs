@@ -1,11 +1,11 @@
-﻿using Depitest.IRepository;
+﻿using Depitest.Interfaces;
 using Depitest.Model;
 using DevOne.Security.Cryptography.BCrypt;
 using Microsoft.AspNetCore.Identity;
 
 namespace Depitest.Repository
 {
-    public class UserRepository : IUserRepository
+    public class UserRepository : IRepository<User>
     {
         AppDBContext context;
         public UserRepository(AppDBContext _context)

@@ -1,4 +1,4 @@
-﻿using Depitest.IRepository;
+﻿using Depitest.Interfaces;
 using Depitest.Model;
 using Depitest.Repository;
 
@@ -13,10 +13,10 @@ namespace Depitest.Controllers
     public class CategoryController : ControllerBase
     {
         // تعريف واجهة (Interface) خاصة بمستودع الفئات (Repository)
-        ICategoryRepository _categoryRepository;
+        IRepository<Categoray> _categoryRepository;
 
         // حقن الواجهة (Dependency Injection) في الكونستركتور
-        public CategoryController(ICategoryRepository categoryRepository)
+        public CategoryController(IRepository<Categoray> categoryRepository)
         {
             //_dbContext = dbContext;
             _categoryRepository = categoryRepository;
